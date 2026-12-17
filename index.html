@@ -14,6 +14,10 @@
     a { display:block; width:260px; margin:8px; padding:16px; border-radius:30px; background:#FDFAFC;
         color:#431A4C; font-weight:700; text-decoration:none; font-size:18px; }
   </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <h1>Mood2Fit</h1>
@@ -23,8 +27,13 @@
   <script>
     var ua = navigator.userAgent || "";
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (isIOS) location.replace(document.getElementById("ios").href);
-    else if (/Android/i.test(ua)) location.replace(document.getElementById("android").href);
+    var target = isIOS ? document.getElementById("ios").href
+               : (/Android/i.test(ua) ? document.getElementById("android").href : null);
+    if (target) {
+      window.addEventListener("load", function () {
+        setTimeout(function () { location.replace(target); }, 400);
+      });
+    }
   </script>
 </body>
 </html>
